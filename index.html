@@ -1,0 +1,868 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sriram Manoharan — Python Developer and Python Full Stack Developer. Explore my projects, skills and experience.">
+  <meta name="theme-color" content="#080d18">
+  <title>Sriram Manoharan | Python Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #101827;
+      --surface-light: #152136;
+      --text: #edf3ff;
+      --muted: #9baac0;
+      --accent: #64b5ff;
+      --accent-2: #57e0ce;
+      --border: rgba(155, 170, 192, 0.16);
+      --max-width: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(90%, var(--max-width));
+      margin: auto;
+    }
+
+    .mono {
+      font-family: "DM Mono", monospace;
+      color: var(--accent-2);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 4vw, 36px);
+      margin-top: 8px;
+      letter-spacing: -1.2px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 13, 24, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 76px 0 48px;
+      background:
+        radial-gradient(ellipse at 85% 15%, rgba(61, 135, 210, 0.15), transparent 38%),
+        radial-gradient(ellipse at 10% 80%, rgba(55, 196, 184, 0.07), transparent 35%);
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .availability::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #52d69b;
+      box-shadow: 0 0 10px rgba(82, 214, 155, 0.6);
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.12;
+      letter-spacing: -3px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-description {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 19px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: 0.2s;
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #07111f;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #8ac9ff;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* About */
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 28px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-top: 20px;
+    }
+
+    .fact {
+      padding: 16px;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .fact span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 21px;
+      border-radius: 12px;
+    }
+
+    .skill-card h3 {
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      background: var(--surface-light);
+      color: #c5d7ed;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: "DM Mono", monospace;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(100, 181, 255, 0.55);
+    }
+
+    .project-number {
+      font-family: "DM Mono", monospace;
+      color: var(--accent-2);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      font-size: 19px;
+      margin-bottom: 9px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .project-tech span {
+      color: var(--accent);
+      font-size: 11px;
+      font-family: "DM Mono", monospace;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 17px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .project-links a {
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .project-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Education */
+
+    .education-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 25px;
+    }
+
+    .education-card h3 {
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .education-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 15px;
+      color: var(--accent-2);
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+    }
+
+    /* Contact */
+
+    .contact-card {
+      background: linear-gradient(130deg, #12243a, #101827);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 32px;
+    }
+
+    .contact-card h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 760px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        background: #0d1523;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 55px 0;
+      }
+
+      .about-card,
+      .contact-card {
+        padding: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">SRIRAM<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="navLinks">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="availability">Open to Python Developer opportunities</div>
+
+        <p class="mono">HELLO, I'M</p>
+
+        <h1>Sriram <span>Manoharan</span></h1>
+
+        <p class="hero-description">
+          Python Developer | Python Full Stack Developer.
+          I build web applications using Python, Django, FastAPI,
+          React and modern web technologies, with an interest in
+          AI Agents, LLMs and RAG.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Projects ↗</a>
+          <a href="resume.pdf"
+             class="btn btn-secondary"
+             download="Sriram-Manoharan-Resume.pdf">
+            Download Resume ↓
+          </a>
+          <a href="mailto:sriramcreative22@gmail.com"
+             class="btn btn-secondary">Contact Me ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="mono">01 / ABOUT ME</span>
+          <h2>A little about me</h2>
+        </div>
+
+        <div class="about-card">
+          <p>
+            I am a B.Sc. Artificial Intelligence and Machine Learning
+            graduate with a background in Python Full Stack Development.
+            I have hands-on experience building web applications using
+            Python, Django, FastAPI, React and REST APIs.
+          </p>
+
+          <p>
+            I have developed projects in e-commerce, job recruitment
+            and booking/dispatch systems, working with databases,
+            authentication, API integration and deployment platforms.
+          </p>
+
+          <p>
+            I am continuously improving my development skills and
+            exploring LLMs, AI Agents and Retrieval-Augmented Generation
+            (RAG).
+          </p>
+
+          <div class="quick-facts">
+            <div class="fact">
+              <strong>Python Full Stack</strong>
+              <span>Development Focus</span>
+            </div>
+            <div class="fact">
+              <strong>3 Projects</strong>
+              <span>Hands-on Development</span>
+            </div>
+            <div class="fact">
+              <strong>Chennai, India</strong>
+              <span>Location</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <span class="mono">02 / TECHNICAL SKILLS</span>
+          <h2>Technologies I work with</h2>
+        </div>
+
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <h3>Programming Languages</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Backend Development</h3>
+            <div class="tags">
+              <span class="tag">Django</span>
+              <span class="tag">Django REST Framework</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">JSON</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Frontend Development</h3>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">React</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Bootstrap</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Databases</h3>
+            <div class="tags">
+              <span class="tag">MySQL</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Tools & Platforms</h3>
+            <div class="tags">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">Postman</span>
+              <span class="tag">VS Code</span>
+              <span class="tag">Render</span>
+              <span class="tag">Railway</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Currently Learning</h3>
+            <div class="tags">
+              <span class="tag">LLMs</span>
+              <span class="tag">AI Agents</span>
+              <span class="tag">RAG</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="mono">03 / SELECTED WORK</span>
+          <h2>Projects I've built</h2>
+          <p>Practical applications developed using full-stack technologies.</p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-number">PROJECT 01</div>
+            <h3>Limo AI Dispatcher</h3>
+            <p>
+              A booking and dispatch application for managing customer
+              enquiries, quotations and reservations with configurable
+              business rules and payment workflows.
+            </p>
+            <div class="project-tech">
+              <span>Python</span>
+              <span>FastAPI</span>
+              <span>REST APIs</span>
+              <span>PostgreSQL</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/srirammanoharan67/limo-ai-dispatcher"
+                 target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://limo-dispatcher.onrender.com"
+                 target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">PROJECT 02</div>
+            <h3>ShopKart</h3>
+            <p>
+              A Django-based e-commerce application featuring product
+              and category management, user authentication, shopping
+              cart, wishlist and database operations.
+            </p>
+            <div class="project-tech">
+              <span>Python</span>
+              <span>Django</span>
+              <span>MySQL</span>
+              <span>JavaScript</span>
+              <span>Bootstrap</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/srirammanoharan67/ShopKart"
+                 target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://shopkart-production-1c1487b6.up.railway.app/"
+                 target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-number">PROJECT 03</div>
+            <h3>Job Portal</h3>
+            <p>
+              A full-stack job portal with user registration,
+              authentication, job listings, job applications and
+              application status tracking.
+            </p>
+            <div class="project-tech">
+              <span>Django REST Framework</span>
+              <span>React</span>
+              <span>PostgreSQL</span>
+              <span>Axios</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/srirammanoharan67/Job-Portal"
+                 target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://job-portal-frontend-t6fj.onrender.com"
+                 target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-heading">
+          <span class="mono">04 / EDUCATION</span>
+          <h2>Education & Certification</h2>
+        </div>
+
+        <div class="education-card">
+          <h3>B.Sc. Artificial Intelligence and Machine Learning</h3>
+          <p>Swami Dayananda College of Arts & Science</p>
+          <p>Bharathidasan University</p>
+
+          <div class="education-meta">
+            <span>2022 – 2025</span>
+            <span>CGPA: 8.31</span>
+          </div>
+
+          <div style="margin-top: 23px;">
+            <h3>Python Full Stack Development</h3>
+            <p>Professional Certification</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span class="mono">05 / GET IN TOUCH</span>
+          <h2>Let's connect</h2>
+        </div>
+
+        <div class="contact-card">
+          <h3>Have an opportunity or project?</h3>
+          <p>
+            I am interested in Python Developer and Python Full Stack
+            Developer opportunities. Feel free to connect with me.
+          </p>
+
+          <div class="contact-links">
+            <a class="btn btn-primary"
+               href="mailto:sriramcreative22@gmail.com">
+              Email Me ↗
+            </a>
+
+            <a class="btn btn-secondary"
+               href="https://www.linkedin.com/in/srirammanoharan67/"
+               target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+
+            <a class="btn btn-secondary"
+               href="https://github.com/srirammanoharan67"
+               target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Sriram Manoharan. Built with HTML, CSS & JavaScript.
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
